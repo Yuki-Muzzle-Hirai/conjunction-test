@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接続詞マスター - テスト版</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; color: #333; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h1 { font-size: 1.2rem; color: #8A2BE2; border-bottom: 2px solid #8A2BE2; padding-bottom: 10px; text-align: center; }
+        .question { margin: 20px 0; font-size: 1.1rem; line-height: 1.8; }
+        .options { display: grid; gap: 10px; }
+        button { padding: 12px; border: 1px solid #8A2BE2; background: white; border-radius: 6px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        button:hover { background: #8A2BE2; color: white; }
+        #feedback { margin-top: 20px; font-weight: bold; padding: 10px; border-radius: 6px; display: none; text-align: center; }
+        .correct { background: #e7fbd3; color: #2e7d32; }
+        .wrong { background: #ffebee; color: #c62828; }
+        #next-btn { margin-top: 20px; width: 100%; padding: 15px; background: #8A2BE2; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>接続詞トレーニング</h1>
+        <div id="quiz-container">
+            <p class="question" id="q-text"></p>
+            <div class="options" id="q-options"></div>
+            <div id="feedback"></div>
+            <button id="next-btn" style="display:none;">次の問題へ</button>
+        </div>
+    </div>
+
+    <script>
+    // ここに直接データを書き込みました
+    const quizData = [
+      {
+        text: "江戸時代は村ごとの統治だった。[ ]、明治以降は国が一元管理した。",
+        options: ["そして", "しかし", "つまり", "例えば"],
+        answer: "しかし",
+        type: "逆接"
+      },
+      {
+        text: "近代は「個人」の概念が生まれた。[ ]、自由な選択が可能になった。",
+        options: ["また", "なぜなら", "ところで", "やはり"],
+        answer: "また",
+        type: "並列"
+      },
+      {
+        text: "自分の意志で人生を選べる。[ ]、アイデンティティが重要になった。",
+        options: ["もしくは", "しかし", "すなわち", "さらに"],
+        answer: "すなわち",
+        type: "換言"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function showQuestion() {
+        const q = quizData[currentIndex];
+        document.getElementById('q-text').textContent = q.text;
+        const optionsDiv = document.getElementById('q-options');
+        optionsDiv.innerHTML = '';
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(opt, q.answer, q.type);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, correct, type) {
+        const feedback = document.getElementById('feedback');
+        feedback.style.display = 'block';
+        if (selected === correct) {
+            feedback.textContent = `正解！ これは【${type}】の接続詞です。`;
+            feedback.className = 'correct';
+        } else {
+            feedback.textContent = `残念。正解は「${correct}」です。`;
+            feedback.className = 'wrong';
+        }
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    document.getElementById('next-btn').onclick = () => {
+        currentIndex++;
+        if (currentIndex < quizData.length) {
+            showQuestion();
+        } else {
+            document.getElementById('quiz-container').innerHTML = `
+                <h2 style="text-align:center;">お疲れ様でした！</h2>
+                <button onclick="location.reload()" style="width:100%; padding:10px; background:#8A2BE2; color:white; border:none; border-radius:6px;">最初から解く</button>
+            `;
+        }
+    };
+
+    showQuestion();
+    </script>
+</body>
+</html>
